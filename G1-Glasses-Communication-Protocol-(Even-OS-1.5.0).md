@@ -5,7 +5,7 @@
 | A01 | `0x6E 0x74`    | Firmware Request  | None                                        | G01                     | N/A                                       |
 | A02 | `0x4D 0xFB`    | Initialize        | None                                        | None                    | N/A                                       |
 | A03 | `0x2C <type>`  | Battery Query     | type: Android(0x01), iOS(0x02)              | G02                     | `01`, `02`                                |
-| A04 | `0x25 <seq><00><04><seq>` | APK Heartbeat    | seq: 0-255                                | G03                     | `01 00 04 01`, `FF 00 04 FF`               |
+| A04 | `0x25 <seq><00><04><seq>` | Heartbeat    | seq: 0-255                                | G03                     | `01 00 04 01`, `FF 00 04 FF`               |
 | A05 | `0x4E <header><text>` | Text Display    | header: seq(1), chunks(1), index(1), status(1), pos(2), page(2) | G04                     | `01 01 00 71 00 00 00 01 "Text"`           |
 | A06 | `0x15 <header><data>` | Bitmap Transfer  | header: First(addr[4]), Other(none)         | G05                     | `00 1C 00 00 [data]`                      |
 | A07 | `0x16 <crc32>`  | Bitmap CRC        | crc32: 4 bytes                              | G06                     | `12 34 56 78`                             |
