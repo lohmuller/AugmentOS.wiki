@@ -1,5 +1,5 @@
 
-## Table A: APP Commands (APP → Glasses)
+## Table A: (APP → Glasses)
 | ID | Command (HEX) | Name | Parameters | Expected Response (ID) | Parameter Examples |
 |----|--------------|------|------------|----------------------|-------------------|
 | A01 | `0x6E 0x74` | Firmware Request | None | G01 | N/A |
@@ -19,7 +19,7 @@
 | A15 | `0x04 <header><json>` | Whitelist | header: total(1), index(1) | None | `01 00 {"app":{"list":[...]}}` |
 | A16 | `0x4B <header><json>` | Notifications | header: total(1), index(1) | None | `01 00 {"ncs_notification":{...}}` |
 
-## Table G: Glasses Commands/Events (Glasses → APP)
+## Table G:  (Glasses → APP)
 | ID | Command (HEX) | Name | Data Format | Response To (ID) | Data Examples |
 |----|--------------|------|-------------|------------------|---------------|
 | G01 | [undocumented] | Firmware Info | [Unknown] | A01 | [Unknown] |
