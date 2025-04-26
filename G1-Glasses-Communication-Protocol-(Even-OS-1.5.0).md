@@ -25,8 +25,8 @@
 | G01 | [undocumented] | Firmware Info | [Unknown] | A01 | [Unknown] |
 | G02 | 0x2C 0x66 <level> | Battery Response | level: 0-100 | A03, None | `64` (100%)<br>`32` (50%)<br>`0A` (10%) |
 | G03 | 0x25 | Heartbeat Response | None | A04 | N/A |
-| G05 | <command> 0xC9 | Sucess Response |  | A05, A06, A07 |  `0x4E 0xC9` |
-| G06 | <command> 0x00 | Fail Response |   | A05, A06, A07 |   |
+| G05 | `<command> 0xC9` | Sucess Response |  | A05, A06, A07 |  `0x4E 0xC9` |
+| G06 | `<command> 0x00` | Fail Response |   | A05, A06, A07 |   |
 | G07 | 0xF1 <seq><data> | Audio Stream | seq: 0-255, data: LC3(200) | A08 | `01 [LC3 data]` |
 | G08 | 0xF5 <pos> | Head Position Event | None | None (Event) | 0x02 UP, 0x03 Down |
 
