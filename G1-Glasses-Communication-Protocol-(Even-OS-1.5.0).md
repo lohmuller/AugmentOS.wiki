@@ -12,7 +12,7 @@
 | A08 | `0x0E <state>`  | Mic Enable        | state: enable(0x01), disable(0x00)           | G07                     | `01`, `00`                                |
 | A09 | `0x18`          | Clear Screen      | None                                        | None                    | N/A                                       |
 | A10 | `0x01 <level><auto>` | Brightness     | level: 0-63, auto: 0/1                      | None                    | `3F 01` (max, auto), `20 00` (mid, manual) |
-| A11 | `0x0B <angle><level>` | Head Angle    | angle: 0-60, level: 1                       | None                    | `1E 01` (30°), `3C 01` (60°)               |
+| A11 | `0x0B <angle><level>` | Set Head Angle    | angle: 0-60, level: 1                       | None                    | `1E 01` (30°), `3C 01` (60°)               |
 | A12 | `0x03 0x0A`     | Silent Mode       | None                                        | None                    | N/A                                       |
 | A13 | `0x27 <state>`  | Wear Detection    | state: enable(0x01), disable(0x00)           | None                    | `01`, `00`                                |
 | A14 | `0x23 0x72`     | Quick Restart     | None                                        | None                    | N/A                                       |
