@@ -1,49 +1,41 @@
-## Table A: APK Commands (APK → Glasses)
-| ID | Command (HEX) | Name | Sequence | Parameters | Expected Response (ID) | Parameter Example |
-|----|--------------|------|----------|------------|----------------------|------------------|
-| A01 | 0x6E 0x74 | Firmware Request | Init-1 | None | G01 | N/A |
-| A02 | 0x4D 0xFB | Initialize | Init-2 | None | None | N/A |
-| A03 | 0x2C 0x01 | Battery Query | Keep-2 | Android: 0x01, iOS: 0x02 | G02 | `01` for Android |
-| A04 | 0x25 | APK Heartbeat | Keep-1 | [seq][00][04][seq] | G03 | `01 00 04 01` |
-| A05 | 0x4E | Text Display | Display-1 | seq(1), chunks(1), index(1), status(1), pos(2), page(2) + text | G04 | `01 01 00 71 00 00 00 01 "Text"` |
-| A06 | 0x15 | Bitmap Transfer | Display-2 | First chunk: addr(4) + data, Other chunks: data only | G05 | First: `00 1C 00 00 [data]` |
-| A07 | 0x16 | Bitmap CRC | Display-3 | CRC32 (4 bytes) | G06 | `12 34 56 78` |
-| A08 | 0x0E 0x01 | Mic Enable | Audio-1 | Enable: 0x01, Disable: 0x00 | G07 | `01` to enable |
-| A09 | 0x18 | Clear Screen | Display-4 | None | None | N/A |
-| A10 | 0x01 | Brightness | Config-1 | level(0-63), auto(0/1) | None | `3F 01` (max, auto) |
-| A11 | 0x0B | Head Angle | Config-2 | angle(0-60), level(1) | None | `1E 01` (30°) |
-| A12 | 0x03 0x0A | Silent Mode | Init-4 | None | None | N/A |
-| A13 | 0x27 0x00 | Wear Detection | Init-3 | Enable: 0x01, Disable: 0x00 | None | `00` to disable |
-| A14 | 0x23 0x72 | Quick Restart | System-1 | None | None | N/A |
-| A15 | 0x04 | Whitelist | Config-3 | total(1), index(1) + JSON | None | `{"app":{"list":[...]}}` |
-| A16 | 0x4B | Notifications | Display-5 | total(1), index(1) + JSON | None | `{"ncs_notification":{...}}` |
 
-## Table G: Glasses Commands/Events (Glasses → APK)
-| ID | Command (HEX) | Name | Sequence | Data Format | Response To (ID) | Data Example |
-|----|--------------|------|----------|-------------|------------------|--------------|
-| G01 | [undocumented] | Firmware Info | Init-R1 | [Unknown] | A01 | [Unknown] |
-| G02 | 0x2C 0x66 | Battery Level | Keep-R2 | Battery percentage (0-100) | A03 | `64` (100%) |
-| G03 | 0x25 | Glasses Heartbeat | Keep-R1 | ACK byte | A04 | `25` |
-| G04 | 0x4E [0xC9] | Text Success | Display-R1 | Success: 0xC9 | A05 | `C9` |
-| G05 | [success/fail] | Bitmap Success | Display-R2 | Status code | A06 | [Unknown] |
-| G06 | [success/fail] | CRC Success | Display-R3 | Status code | A07 | [Unknown] |
-| G07 | 0xF1 | Audio Stream | Audio-R1 | seq(1) + LC3 data(200) | A08 | `01 [LC3 audio bytes]` |
-| G08 | 0xF5 0x02 | Head Up Event | Event-1 | None | None (Event) | N/A |
-| G09 | 0xF5 0x03 | Head Down Event | Event-2 | None | None (Event) | N/A |
-| G10 | 0x2C 0x66 | Battery Update | Event-3 | Battery percentage (0-100) | None (Event) | `32` (50%) |
+## Table A: APP Commands (APP → Glasses)
+| ID | Command (HEX) | Name | Parameters | Expected Response (ID) | Parameter Examples |
+|----|--------------|------|------------|----------------------|-------------------|
+| A01 | 0x6E 0x74 | Firmware Request | None | G01 | N/A |
+| A02 | 0x4D 0xFB | Initialize | None | None | N/A |
+| A03 | 0x2C <type> | Battery Query | type: Android(0x01), iOS(0x02) | G02 | `01`, `02` |
+| A04 | 0x25 <seq><00><04><seq> | APK Heartbeat | seq: 0-255 | G03 | `01 00 04 01`, `FF 00 04 FF` |
+| A05 | 0x4E <header><text> | Text Display | header: seq(1), chunks(1), index(1), status(1), pos(2), page(2) | G04 | `01 01 00 71 00 00 00 01 "Text"` |
+| A06 | 0x15 <header><data> | Bitmap Transfer | header: First(addr[4]), Other(none) | G05 | First: `00 1C 00 00 [data]`<br>Other: `[data]` |
+| A07 | 0x16 <crc32> | Bitmap CRC | crc32: 4 bytes | G06 | `12 34 56 78` |
+| A08 | 0x0E <state> | Mic Enable | state: enable(0x01), disable(0x00) | G07 | `01`, `00` |
+| A09 | 0x18 | Clear Screen | None | None | N/A |
+| A10 | 0x01 <level><auto> | Brightness | level: 0-63, auto: 0/1 | None | `3F 01` (max, auto)<br>`20 00` (mid, manual) |
+| A11 | 0x0B <angle><level> | Head Angle | angle: 0-60, level: 1 | None | `1E 01` (30°)<br>`3C 01` (60°) |
+| A12 | 0x03 0x0A | Silent Mode | None | None | N/A |
+| A13 | 0x27 <state> | Wear Detection | state: enable(0x01), disable(0x00) | None | `01`, `00` |
+| A14 | 0x23 0x72 | Quick Restart | None | None | N/A |
+| A15 | 0x04 <header><json> | Whitelist | header: total(1), index(1) | None | `01 00 {"app":{"list":[...]}}` |
+| A16 | 0x4B <header><json> | Notifications | header: total(1), index(1) | None | `01 00 {"ncs_notification":{...}}` |
 
-## Sequence Groups:
-1. **Init-**: Initialization sequence
-2. **Keep-**: Connection keepalive
-3. **Display-**: Display operations
-4. **Audio-**: Audio operations
-5. **Config-**: Configuration commands
-6. **System-**: System operations
-7. **Event-**: Asynchronous events
+## Table G: Glasses Commands/Events (Glasses → APP)
+| ID | Command (HEX) | Name | Data Format | Response To (ID) | Data Examples |
+|----|--------------|------|-------------|------------------|---------------|
+| G01 | [undocumented] | Firmware Info | [Unknown] | A01 | [Unknown] |
+| G02 | 0x2C 0x66 <level> | Battery Response | level: 0-100 | A03, None | `64` (100%)<br>`32` (50%)<br>`0A` (10%) |
+| G03 | 0x25 | Heartbeat Response | None | A04 | N/A |
+| G04 | 0x4E <status> | Text Response | status: success(0xC9), fail(0xXX) | A05 | `C9`, `00` |
+| G05 | <command> 0xC9 | Sucess Response |  | A06, A07 |   |
+| G06 | <command> 0x00 | Fail Response |   | A06, A07 |   |
+| G07 | 0xF1 <seq><data> | Audio Stream | seq: 0-255, data: LC3(200) | A08 | `01 [LC3 data]` |
+| G08 | 0xF5 <pos> | Head Position Event | None | None (Event) | 0x02 UP, 0x03 Down |
 
 ## Notes:
-1. Parameter sizes in parentheses are in bytes
-2. JSON data is chunked into 176-byte pieces
-3. Bitmap data must be 1-bit BMP format
-4. LC3 audio uses 200-byte packets
-5. All values in examples are in hexadecimal
+1. Command format uses <> to denote parameter fields
+2. Parameter sizes in parentheses are in bytes
+3. JSON data is chunked into 176-byte pieces
+4. Bitmap data must be 1-bit BMP format
+5. LC3 audio uses 200-byte packets
+6. All values in examples are in hexadecimal
+7. Initialization sequence: A01 → A02 → A13 → A12 (when required)
