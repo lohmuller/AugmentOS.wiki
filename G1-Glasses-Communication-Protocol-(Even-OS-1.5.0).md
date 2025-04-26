@@ -1,5 +1,3 @@
-# G1 Glasses Communication Protocol
-
 Based on Even OS 1.5.0
 
 | ID | Command (HEX) | Category | Direction | Description | Parameters | Examples |
