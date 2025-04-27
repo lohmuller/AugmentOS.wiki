@@ -32,7 +32,7 @@
 | G05 | `0x15 <status>` | Bitmap Transfer Response | status: success(0xC9) / fail(0x00) | A06              |  `15 C9`, `15 00`                   |
 | G06 | `0x16 <status>` | Bitmap CRC Response       | status: success(0xC9) / fail(0x00) | A07              |  `16 C9`, `16 00`                   |
 | G07 | `0xF1 <seq><data>`    | Audio Stream               | seq: 0-255, data: LC3(200)         | A08              |  `01 [LC3 data]`                    |
-| G08 | `0xF5 <pos>`          | Head Position Event        | pos: `0x02` UP, `0x03` DOWN         | (event)          |  `0xF5 0x02`              |
+| G08 | `0xF5 <pos>`          | State Change Event        | pos: `0x02` UP, `0x03` DOWN         | (event)          |  `0xF5 0x02`              |
 
 ---
 
