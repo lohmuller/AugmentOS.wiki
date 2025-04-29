@@ -12,7 +12,7 @@
 | A06 | `0x15 <header><data>` | Bitmap Transfer  | header: First(addr[4]), Other(none)         | G05                     | `00 1C 00 00 [data]`                      |
 | A07 | `0x16 <crc32>`  | Bitmap CRC        | crc32: 4 bytes                              | G06                     | `12 34 56 78`                             |
 | A08 | `0x0E <state>`  | Mic Enable        | state: enable(0x01), disable(0x00)           | G07                     | `01`, `00`                                |
-| A09 | `0x18`          | Clear Screen      | None                                        | None                    | N/A                                       |
+| A09 | `0x18`          | Clear Screen / Exit      | None                                        | None                    | N/A                                       |
 | A10 | `0x01 <level><auto>` | Brightness     | level: 0-63, auto: 0/1                      | None                    | `3F 01` (max, auto), `20 00` (mid, manual) |
 | A11 | `0x0B <angle><level>` | Set Head Angle    | angle: 0-60, level: 1                       | None                    | `1E 01` (30°), `3C 01` (60°)               |
 | A12 | `0x03 0x0A`     | Silent Mode       | None                                        | None                    | N/A                                       |
