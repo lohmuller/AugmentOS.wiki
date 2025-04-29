@@ -1,5 +1,7 @@
 ## Table A: (APP → Glasses)
 
+
+
 | ID  | Command (HEX) | Name              | Parameters                                  | Expected Response (ID) | Parameter Examples                        |
 |-----|---------------|-------------------|---------------------------------------------|-------------------------|-------------------------------------------|
 | A01 | `0x6E 0x74`    | Firmware Request  | None                                        | G01                     | N/A                                       |
@@ -44,3 +46,14 @@
 5. LC3 audio packets are 200 bytes.
 6. All values shown are hexadecimal (hex).
 7. Initialization sequence: `A01 → A02 → A13 → A12` (when required).
+
+
+
+get SeriaNumber
+
+  static Future<String> getLegSn(String lr) async {
+    var cmd = Uint8List.fromList([0x34]);
+    var resp = await BleManager.request(cmd, lr: lr);
+    var sn = String.fromCharCodes(resp.data.sublist(2, 18).toList());
+    return sn;
+  }
